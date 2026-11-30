@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.2](https://github.com/DarkCityLab/uptimerobot-operator/compare/v0.3.1...v0.3.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** bump golang from `205c763` to `5f1b98f` ([773f9d6](https://github.com/DarkCityLab/uptimerobot-operator/commit/773f9d6753846fc4f17d26b266b037e13734a4bc))
+* **deps:** bump the go-minor-patch group with 4 updates ([4738fb9](https://github.com/DarkCityLab/uptimerobot-operator/commit/4738fb95030b39a836f6c72d57e6a94d936840fc))
+
 ## [0.3.1](https://github.com/DarkCityLab/uptimerobot-operator/compare/v0.3.0...v0.3.1) (2026-11-23)
 
 
