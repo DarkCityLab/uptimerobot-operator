@@ -105,6 +105,11 @@ func (s *sourceSyncer) sync(ctx context.Context, owner client.Object, kind strin
 			mon.Labels[labelSourceKind] = kind
 
 			spec := annotations.BuildMonitorSpec(ann, t.url, s.DefaultAlertContacts)
+			// A source-level annotation can set the UptimeRobot friendly name;
+			// absent, the Monitor controller applies its <namespace>/<name> default.
+			if fn := annotations.FriendlyName(ann, owner.GetNamespace(), t.host, len(targets) > 1); fn != "" {
+				spec.FriendlyName = fn
+			}
 			// Preserve operational toggles the user sets directly on the generated
 			// Monitor; these are not derived from the source object, so the sync
 			// must not clobber them.

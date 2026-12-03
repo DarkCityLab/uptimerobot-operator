@@ -57,6 +57,9 @@ const (
 	AlertContacts = Prefix + "alert-contacts"
 	// Paused pauses ("true") or resumes the monitor derived from this source.
 	Paused = Prefix + "paused"
+	// MonitorName sets a custom base for the generated monitor's UptimeRobot
+	// friendly name. The operator forms "<value>/<namespace>" (see FriendlyName).
+	MonitorName = Prefix + "monitor-name"
 
 	// --- HTTP-monitor configuration (source parity with a standalone CR) ---
 	// HTTPMethod sets the request method (HEAD/GET/POST/PUT/PATCH/DELETE/OPTIONS/QUERY).
@@ -114,6 +117,23 @@ func BuildURL(ann map[string]string, host, defaultScheme string) string {
 		path = "/" + path
 	}
 	return scheme + "://" + host + path
+}
+
+// FriendlyName derives the UptimeRobot friendly name for a monitor generated
+// from a source object. When the MonitorName annotation is set, it returns
+// "<value>/<namespace>", appending " (<host>)" when the source yields more than
+// one monitor so the names stay distinct. It returns "" when the annotation is
+// absent, leaving the Monitor controller's default (<namespace>/<name>) in place.
+func FriendlyName(ann map[string]string, namespace, host string, multiHost bool) string {
+	name := strings.TrimSpace(ann[MonitorName])
+	if name == "" {
+		return ""
+	}
+	fn := name + "/" + namespace
+	if multiHost {
+		fn += " (" + host + ")"
+	}
+	return fn
 }
 
 // ParseAlertContacts parses a comma-separated list of alert-contact IDs.
