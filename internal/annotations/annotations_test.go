@@ -55,6 +55,30 @@ func TestBuildURL(t *testing.T) {
 	}
 }
 
+func TestFriendlyName(t *testing.T) {
+	cases := []struct {
+		name      string
+		ann       map[string]string
+		namespace string
+		host      string
+		multiHost bool
+		want      string
+	}{
+		{"absent", nil, "monitoring", "grafana.example.com", false, ""},
+		{"empty value", map[string]string{MonitorName: "  "}, "monitoring", "grafana.example.com", false, ""},
+		{"single host", map[string]string{MonitorName: "grafana"}, "monitoring", "grafana.example.com", false, "grafana/monitoring"},
+		{"trimmed", map[string]string{MonitorName: "  grafana  "}, "monitoring", "grafana.example.com", false, "grafana/monitoring"},
+		{"multi host appends host", map[string]string{MonitorName: "grafana"}, "monitoring", "grafana.example.com", true, "grafana/monitoring (grafana.example.com)"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := FriendlyName(tc.ann, tc.namespace, tc.host, tc.multiHost); got != tc.want {
+				t.Errorf("FriendlyName = %q, want %q", got, tc.want)
+			}
+		})
+	}
+}
+
 func TestParseAlertContacts(t *testing.T) {
 	got := ParseAlertContacts("123, 456 ,bad,789")
 	want := []int64{123, 456, 789}
