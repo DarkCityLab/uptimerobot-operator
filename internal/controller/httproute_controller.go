@@ -73,6 +73,14 @@ func (r *HTTPRouteReconciler) Reconcile(ctx context.Context, req ctrl.Request) (
 			return ctrl.Result{}, err
 		}
 		for _, h := range hosts {
+			if !resolver.IsPubliclyRoutable(h) {
+				log.Info("Skipped non-public hostname", "route", req.NamespacedName, "host", h)
+				if r.Recorder != nil {
+					r.Recorder.Eventf(&route, corev1.EventTypeNormal, "SkippedNonPublicHost",
+						"Hostname %q is not publicly resolvable; no monitor created", h)
+				}
+				continue
+			}
 			targets = append(targets, hostTarget{host: h, url: annotations.BuildURL(route.Annotations, h, "https")})
 		}
 		if len(hosts) == 0 {
