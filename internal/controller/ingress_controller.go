@@ -72,6 +72,14 @@ func (r *IngressReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ct
 			return ctrl.Result{}, err
 		}
 		for _, h := range hosts {
+			if !resolver.IsPubliclyRoutable(h) {
+				log.Info("Skipped non-public hostname", "ingress", req.NamespacedName, "host", h)
+				if r.Recorder != nil {
+					r.Recorder.Eventf(&ing, corev1.EventTypeNormal, "SkippedNonPublicHost",
+						"Hostname %q is not publicly resolvable; no monitor created", h)
+				}
+				continue
+			}
 			// TLS hosts default to https, others to http.
 			defaultScheme := "http"
 			if resolver.IsTLSHost(&ing, h) {
