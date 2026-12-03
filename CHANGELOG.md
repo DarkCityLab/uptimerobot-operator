@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.4.0](https://github.com/DarkCityLab/uptimerobot-operator/compare/v0.3.2...v0.4.0) (2026-12-03)
+
+
+### Features
+
+* add monitor-name annotation to set the UptimeRobot friendly name ([fae5b31](https://github.com/DarkCityLab/uptimerobot-operator/commit/fae5b31c66bdf1c2ef7609774dddfd160ee78322))
+* skip non-publicly-routable hostnames when generating monitors ([e741292](https://github.com/DarkCityLab/uptimerobot-operator/commit/e741292427d8820f384a08ea0cd3577831882047))
+
+
+### Bug Fixes
+
+* reject IANA special-purpose IPv4 ranges as non-routable ([dc7a61f](https://github.com/DarkCityLab/uptimerobot-operator/commit/dc7a61f2d8a7cab7e4c527be1aec43912d7173d1))
+
 ## [0.3.2](https://github.com/DarkCityLab/uptimerobot-operator/compare/v0.3.1...v0.3.2) (2026-11-30)
 
 
