@@ -3,7 +3,7 @@ module github.com/DarkCityLab/uptimerobot-operator
 go 1.26.0
 
 require (
-	github.com/onsi/ginkgo/v2 v2.34.0
+	github.com/onsi/ginkgo/v2 v2.35.0
 	github.com/onsi/gomega v1.44.0
 	golang.org/x/time v0.16.0
 	k8s.io/api v0.35.11
