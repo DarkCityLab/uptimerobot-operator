@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.1](https://github.com/DarkCityLab/uptimerobot-operator/compare/v0.4.0...v0.4.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** bump github.com/onsi/ginkgo/v2 ([9c9a29d](https://github.com/DarkCityLab/uptimerobot-operator/commit/9c9a29dc462a182ecd8c17ca09b91bca997d00b9))
+* **deps:** bump golang from `5f1b98f` to `6c84d96` ([874f4d1](https://github.com/DarkCityLab/uptimerobot-operator/commit/874f4d1e2a0160e734e5f60693c1449e4db018a9))
+
 ## [0.4.0](https://github.com/DarkCityLab/uptimerobot-operator/compare/v0.3.2...v0.4.0) (2026-12-03)
 
 
