@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.2](https://github.com/DarkCityLab/uptimerobot-operator/compare/v0.4.1...v0.4.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* **deps:** bump the go-minor-patch group with 6 updates ([c136a61](https://github.com/DarkCityLab/uptimerobot-operator/commit/c136a612c1ff4d9d99f82eb3ba2a61cb610a1108))
+
 ## [0.4.1](https://github.com/DarkCityLab/uptimerobot-operator/compare/v0.4.0...v0.4.1) (2026-12-07)
 
 
